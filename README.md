@@ -9,7 +9,6 @@ Ludi lists games hosted on GitHub Pages and links to their source repositories; 
 | Game | Creator / project | License noted by GitHub |
 | --- | --- | --- |
 | Geometry Dash fan project | [ishaanSh06/PolyDash](https://github.com/ishaanSh06/PolyDash) | BSD-3-Clause |
-| Slope Classic | [Z10P/slope](https://github.com/Z10P/slope) | No license declared; linked only |
 | Escape Road community game | [aymaan2peak/escape-road-game](https://github.com/aymaan2peak/escape-road-game) | MIT |
 | WaitingGames | [KroxenStudios/WaitingGames](https://github.com/KroxenStudios/WaitingGames) | Apache-2.0 |
 

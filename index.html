@@ -498,24 +498,11 @@
         mark: "GD",
         colors: "linear-gradient(145deg, #7050bd, #261b47)",
         ink: "#eee6ff",
-        preview: "https://cdn.jsdelivr.net/gh/Ale7208/geometry-dash-wasm@main/ref/thumbnail2.png",
+        preview: "games/previews/geometry-dash.webp",
         page: "games/geometry-dash.html",
         repo: "https://github.com/ishaanSh06/PolyDash",
         author: "ishaanSh06",
         license: "BSD-3-Clause"
-      },
-      {
-        title: "Slope Classic",
-        subtitle: "A community-made 3D runner",
-        category: "Arcade",
-        mark: "S",
-        colors: "linear-gradient(145deg, #397b63, #192e28)",
-        ink: "#c5f6d4",
-        preview: "https://raw.githubusercontent.com/Z10P/slope/main/slope4.jpeg",
-        page: "games/slope-classic.html",
-        repo: "https://github.com/Z10P/slope",
-        author: "Z10P",
-        license: "No license declared; linked only"
       },
       {
         title: "Escape Road",
@@ -579,7 +566,7 @@
       grid.innerHTML = visibleGames.map((game) => `
         <article class="game-card">
           <div class="game-art" style="--art-bg:${game.colors};--art-ink:${game.ink}" aria-hidden="true">
-            <img class="game-preview" src="${safeUrl(game.preview)}" alt="" loading="lazy" decoding="async">
+            <img class="game-preview" src="${game.preview.startsWith("https:") ? safeUrl(game.preview) : game.preview}" alt="" loading="lazy" decoding="async">
             <span class="art-symbol">${game.mark}</span>
           </div>
           <div class="game-content">

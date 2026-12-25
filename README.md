@@ -4,7 +4,7 @@ A minimal, searchable directory of browser games and game collections from creat
 
 ## Credits
 
-Ludi lists games hosted on GitHub Pages and links to their source repositories; it does not bundle game code or images. Each game's Play button opens a dedicated page with the original game embedded when its publisher allows it, plus a direct-open fallback and fullscreen and exit controls. Preview images load from the games' official pages or project assets. Each creator keeps their work and license. These are the projects cataloged in the site:
+Ludi lists games hosted on GitHub Pages and links to their source repositories. Escape Road's MIT-licensed WebGL build is hosted in `games/escape-road/` with its license included; the other games load from their original publishers when embedding is allowed. Each game has a dedicated page with fullscreen and exit controls plus a direct-open fallback. Preview images load from official pages or project assets. Each creator keeps their work and license. These are the projects cataloged in the site:
 
 | Game | Creator / project | License noted by GitHub |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Game names and trademarks belong to their respective owners. Fan-made projects a
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder:
+To play the games locally, serve this folder:
 
 ```bash
 python3 -m http.server 8080

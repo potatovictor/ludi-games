@@ -11,9 +11,10 @@ if (!gameTitle || !gameUrl) {
   throw new Error("This game page is missing its title or URL.");
 }
 
-const parsedGameUrl = new URL(gameUrl);
-if (parsedGameUrl.protocol !== "https:") {
-  throw new Error(`Expected an HTTPS game URL: ${gameUrl}`);
+const parsedGameUrl = new URL(gameUrl, window.location.href);
+const isSameOriginHttp = parsedGameUrl.protocol === "http:" && parsedGameUrl.origin === window.location.origin;
+if (parsedGameUrl.protocol !== "https:" && !isSameOriginHttp) {
+  throw new Error(`Expected an HTTPS URL or a same-origin HTTP game URL: ${gameUrl}`);
 }
 
 document.title = `${gameTitle} — Ludi`;

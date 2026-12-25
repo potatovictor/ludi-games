@@ -599,7 +599,7 @@
     function renderCredits() {
       const uniqueSources = [...new Map(games.map((game) => [game.repo, game])).values()];
       document.getElementById("credits-list").innerHTML = `
-        <p class="credits-note">Ludi lists games hosted on GitHub Pages. Games load from their original publisher inside an in-page player when embedding is allowed; use the direct link if a publisher blocks embedding. Preview images load from the games' official pages or project assets. No third-party game code or images are copied into this site.</p>
+        <p class="credits-note">Ludi lists games hosted on GitHub Pages. Escape Road's MIT-licensed WebGL build is hosted here with its license; other games load from their original publisher inside an in-page player when embedding is allowed. Preview images load from official pages or project assets.</p>
         ${uniqueSources.map((game) => `
           <div class="credit-row">
             <span class="credit-game">${game.title}</span>

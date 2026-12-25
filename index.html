@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111210">
+  <meta name="description" content="Ludi is a clean, curated directory of browser games from creators across GitHub.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c9ef74'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-family='sans-serif' font-size='27' font-weight='700' fill='%2317190f'%3EL%3C/text%3E%3C/svg%3E">
+  <title>Ludi — little games, big breaks</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111210;
+      --panel: #191a17;
+      --panel-hover: #20211d;
+      --line: #2b2d27;
+      --text: #f2f1e9;
+      --muted: #9c9e91;
+      --accent: #c9ef74;
+      --accent-dark: #91b94b;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(201, 239, 116, .08), transparent 42rem),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: -4rem;
+      left: 1rem;
+      padding: .7rem 1rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #14150f;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -.06em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #17190f;
+      font-size: 1rem;
+      letter-spacing: -.1em;
+    }
+
+    .topbar-note { color: var(--muted); font-size: .82rem; }
+
+    .credits-button, .filter-button, .search-wrap {
+      border: 1px solid var(--line);
+      background: rgba(25, 26, 23, .86);
+      color: var(--text);
+    }
+
+    .credits-button {
+      padding: .58rem .9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: .83rem;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+
+    .credits-button:hover { border-color: var(--accent-dark); color: var(--accent); }
+
+    .hero {
+      padding: clamp(3.5rem, 9vw, 7rem) 0 3.2rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 9vw, 6.7rem);
+      font-weight: 680;
+      letter-spacing: -.085em;
+      line-height: .96;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin: 1.3rem auto 0;
+      color: var(--muted);
+      font-size: clamp(.95rem, 2vw, 1.08rem);
+    }
+
+    .library { padding-bottom: 5rem; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      width: min(320px, 100%);
+      padding: .66rem .85rem;
+      border-radius: 11px;
+      color: var(--muted);
+    }
+
+    .search-wrap svg { flex: 0 0 auto; }
+
+    .search-wrap input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: .88rem;
+    }
+
+    .search-wrap input::placeholder { color: #77796f; }
+
+    .results-count { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+
+    .filters {
+      display: flex;
+      gap: .55rem;
+      overflow-x: auto;
+      padding: 2px 1px 14px;
+      scrollbar-width: thin;
+    }
+
+    .filter-button {
+      flex: 0 0 auto;
+      padding: .47rem .82rem;
+      border-radius: 999px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .8rem;
+      transition: .2s ease;
+    }
+
+    .filter-button:hover { color: var(--text); border-color: #55584c; }
+    .filter-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #17190f; }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .game-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: #535b3d;
+      background: var(--panel-hover);
+    }
+
+    .game-art {
+      position: relative;
+      display: grid;
+      min-height: 150px;
+      overflow: hidden;
+      place-items: center;
+      background: var(--art-bg);
+      isolation: isolate;
+    }
+
+    .game-art::before, .game-art::after {
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .game-art::before { width: 155px; height: 155px; transform: translate(42px, 24px); }
+    .game-art::after { width: 105px; height: 105px; transform: translate(-75px, -38px); }
+
+    .art-symbol {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 24px;
+      background: rgba(16, 17, 15, .3);
+      color: var(--art-ink);
+      font-size: 1.6rem;
+      font-weight: 750;
+      letter-spacing: -.08em;
+      box-shadow: 0 16px 35px rgba(0,0,0,.18);
+      transform: rotate(-8deg);
+    }
+
+    .game-content { padding: .9rem .95rem 1rem; }
+
+    .game-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .42rem;
+    }
+
+    .game-category {
+      color: var(--accent);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .game-type { color: #77796f; font-size: .68rem; }
+
+    .game-title {
+      margin: 0;
+      overflow: hidden;
+      font-size: 1rem;
+      font-weight: 630;
+      letter-spacing: -.025em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .game-description {
+      min-height: 2.5rem;
+      margin: .35rem 0 .9rem;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.55;
+    }
+
+    .card-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-top: .75rem;
+    }
+
+    .play-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      color: var(--text);
+      font-size: .78rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .play-link:hover { color: var(--accent); }
+    .play-link svg { transition: transform .2s ease; }
+    .play-link:hover svg { transform: translate(2px, -2px); }
+
+    .source-link {
+      color: #85877c;
+      font-size: .72rem;
+      text-decoration: none;
+    }
+
+    .source-link:hover { color: var(--text); text-decoration: underline; }
+
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 4rem 1rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state strong { display: block; margin-bottom: .3rem; color: var(--text); }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.4rem 0 2rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    dialog {
+      width: min(580px, calc(100% - 32px));
+      max-height: min(80vh, 760px);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #3a3d32;
+      border-radius: 20px;
+      background: #171814;
+      color: var(--text);
+      box-shadow: 0 24px 100px rgba(0,0,0,.65);
+    }
+
+    dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(5px); }
+
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dialog-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.04em; }
+    .dialog-head p { margin: .3rem 0 0; color: var(--muted); font-size: .8rem; }
+
+    .dialog-close {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .dialog-close:hover { background: var(--panel-hover); }
+
+    .credits-list { max-height: calc(80vh - 106px); overflow: auto; padding: .5rem 1.4rem 1.4rem; }
+
+    .credits-note {
+      margin: .9rem 0 1rem;
+      padding: .85rem .95rem;
+      border: 1px solid rgba(201,239,116,.2);
+      border-radius: 12px;
+      background: rgba(201,239,116,.05);
+      color: #c7c9bc;
+      font-size: .78rem;
+    }
+
+    .credit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .76rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .credit-row:last-child { border-bottom: 0; }
+    .credit-game { font-size: .85rem; font-weight: 600; }
+    .credit-author { color: var(--muted); font-size: .74rem; }
+    .credit-author a { color: var(--accent); text-decoration: none; }
+    .credit-author a:hover { text-decoration: underline; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 900px) { .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 32px, 520px); }
+      .topbar { min-height: 66px; }
+      .topbar-note { display: none; }
+      .hero { padding: 4rem 0 2.5rem; }
+      .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .game-art { min-height: 125px; }
+      .game-content { padding: .8rem; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .search-wrap { width: 100%; }
+      .results-count { align-self: flex-end; margin-top: -.5rem; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 370px) {
+      .shell { width: calc(100% - 24px); }
+      .game-grid { gap: 8px; }
+      .game-description { font-size: .73rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#games">Skip to games</a>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="Ludi home">
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span>ludi</span>
+    </a>
+    <span class="topbar-note">A small corner of the internet for play.</span>
+    <button class="credits-button" id="open-credits" type="button">Credits</button>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="page-title">
+      <p class="eyebrow">Good games. No downloads.</p>
+      <h1 id="page-title">Take a little<br>play break.</h1>
+      <p class="hero-copy">A hand-picked shelf of quick browser games from creators across GitHub. Pick a game and jump right in.</p>
+    </section>
+
+    <section class="shell library" id="games" aria-label="Game library">
+      <div class="toolbar">
+        <label class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"></circle>
+            <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <input id="game-search" type="search" placeholder="Find a game..." autocomplete="off" aria-label="Search games">
+        </label>
+        <span class="results-count" id="results-count" aria-live="polite"></span>
+      </div>
+      <div class="filters" id="filters" aria-label="Filter games by category"></div>
+      <div class="game-grid" id="game-grid"></div>
+      <div class="empty-state" id="empty-state">
+        <strong>No games found</strong>
+        Try another title or category.
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <span>Made for the joy of one more round.</span>
+    <a href="https://github.com/potatovictor/ludi-games" target="_blank" rel="noopener noreferrer">Ludi on GitHub ↗</a>
+  </footer>
+
+  <dialog id="credits-dialog" aria-labelledby="credits-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="credits-title">The people behind the play</h2>
+        <p>Every game stays with its original creator.</p>
+      </div>
+      <button class="dialog-close" id="close-credits" type="button" aria-label="Close credits">×</button>
+    </div>
+    <div class="credits-list" id="credits-list"></div>
+  </dialog>
+
+  <script>
+    const games = [
+      {
+        title: "Geometry Dash",
+        subtitle: "A fan-made rhythm platformer",
+        category: "Arcade",
+        mark: "GD",
+        colors: "linear-gradient(145deg, #7050bd, #261b47)",
+        ink: "#eee6ff",
+        play: "https://ishaanSh06.github.io/PolyDash/",
+        repo: "https://github.com/ishaanSh06/PolyDash",
+        author: "ishaanSh06",
+        license: "BSD-3-Clause"
+      },
+      {
+        title: "Slope",
+        subtitle: "Roll fast. Stay on the track.",
+        category: "Arcade",
+        mark: "↗",
+        colors: "linear-gradient(145deg, #327f89, #15333a)",
+        ink: "#b9f5e6",
+        play: "https://playslope.pages.dev",
+        repo: "https://github.com/Bigfoot9999/Slope-Game",
+        author: "Bigfoot9999",
+        license: "Apache-2.0"
+      },
+      {
+        title: "Slope Classic",
+        subtitle: "A community-made 3D runner",
+        category: "Arcade",
+        mark: "S",
+        colors: "linear-gradient(145deg, #397b63, #192e28)",
+        ink: "#c5f6d4",
+        play: "https://3kh0.github.io/slope/",
+        repo: "https://github.com/Z10P/slope",
+        author: "Z10P",
+        license: "No license declared; linked only"
+      },
+      {
+        title: "Escape Road 3",
+        subtitle: "The latest high-speed escape",
+        category: "Racing",
+        mark: "03",
+        colors: "linear-gradient(145deg, #c36746, #4a2d28)",
+        ink: "#ffe2c8",
+        play: "https://escaperoad3.io/",
+        repo: "https://github.com/StaticQuasar931/Escape-Road-3",
+        author: "StaticQuasar931",
+        license: "No license declared; linked only"
+      },
+      {
+        title: "Escape Road",
+        subtitle: "A community-built getaway",
+        category: "Racing",
+        mark: "ER",
+        colors: "linear-gradient(145deg, #bd6e47, #4b3027)",
+        ink: "#ffe0c8",
+        play: "https://aymaan-hs.github.io/escape-road-game/",
+        repo: "https://github.com/aymaan2peak/escape-road-game",
+        author: "aymaan2peak",
+        license: "MIT"
+      },
+      {
+        title: "2048",
+        subtitle: "Slide, combine, reach the tile.",
+        category: "Puzzle",
+        mark: "2⁴⁸",
+        colors: "linear-gradient(145deg, #ad8954, #493d2d)",
+        ink: "#fff1ce",
+        play: "https://play2048.co",
+        repo: "https://github.com/gabrielecirulli/2048",
+        author: "gabrielecirulli",
+        license: "MIT"
+      },
+      {
+        title: "Hextris",
+        subtitle: "A fast-paced hexagon puzzler",
+        category: "Puzzle",
+        mark: "⬡",
+        colors: "linear-gradient(145deg, #4f79a9, #202f46)",
+        ink: "#d8eaff",
+        play: "https://hextris.io",
+        repo: "https://github.com/Hextris/hextris",
+        author: "Hextris contributors",
+        license: "See repository"
+      },
+      {
+        title: "Pac-Man",
+        subtitle: "A browser-built maze classic",
+        category: "Arcade",
+        mark: "◕",
+        colors: "linear-gradient(145deg, #9b624e, #422c28)",
+        ink: "#ffe06c",
+        play: "https://pacman-e281c.firebaseapp.com/",
+        repo: "https://github.com/luciopanepinto/pacman",
+        author: "luciopanepinto",
+        license: "GPL-3.0"
+      },
+      {
+        title: "Emoji Minesweeper",
+        subtitle: "A playful twist on a puzzle classic",
+        category: "Puzzle",
+        mark: "✳",
+        colors: "linear-gradient(145deg, #64805a, #2b3928)",
+        ink: "#e1f4d0",
+        play: "https://muan.co/emoji-minesweeper/",
+        repo: "https://github.com/muan/emoji-minesweeper",
+        author: "muan",
+        license: "MIT"
+      },
+      {
+        title: "Breakout",
+        subtitle: "Clear the wall, keep the ball alive",
+        category: "Arcade",
+        mark: "▤",
+        colors: "linear-gradient(145deg, #987042, #473727)",
+        ink: "#ffe0a6",
+        play: "https://breakout.enclavegames.com",
+        repo: "https://github.com/end3r/Gamedev-Canvas-workshop",
+        author: "end3r / Enclave Games",
+        license: "See repository"
+      },
+      {
+        title: "Pong Wars",
+        subtitle: "Two colors, one bouncing battle",
+        category: "Arcade",
+        mark: "◑",
+        colors: "linear-gradient(145deg, #4f778d, #26353e)",
+        ink: "#ddf5ff",
+        play: "https://pong-wars.koenvangilst.nl/",
+        repo: "https://github.com/vnglst/pong-wars",
+        author: "vnglst",
+        license: "MIT"
+      },
+      {
+        title: "JavaScript Pong",
+        subtitle: "The timeless two-player showdown",
+        category: "Arcade",
+        mark: "··",
+        colors: "linear-gradient(145deg, #795b9f, #362b48)",
+        ink: "#ebdcff",
+        play: "https://jakesgordon.com/writing/javascript-pong/",
+        repo: "https://github.com/jakesgordon/javascript-pong",
+        author: "jakesgordon",
+        license: "MIT"
+      },
+      {
+        title: "Canvas Tetris",
+        subtitle: "Stack the shapes. Clear the lines.",
+        category: "Puzzle",
+        mark: "▦",
+        colors: "linear-gradient(145deg, #5276a4, #27384e)",
+        ink: "#d6e8ff",
+        play: "https://dionyziz.com/graphics/canvas-tetris/",
+        repo: "https://github.com/dionyziz/canvas-tetris",
+        author: "dionyziz",
+        license: "MIT"
+      },
+      {
+        title: "HexGL",
+        subtitle: "A futuristic WebGL racer",
+        category: "Racing",
+        mark: "H",
+        colors: "linear-gradient(145deg, #42927f, #1d3836)",
+        ink: "#c6ffeb",
+        play: "https://hexgl.bkcore.com/play/",
+        repo: "https://github.com/BKcore/HexGL",
+        author: "BKcore",
+        license: "See repository"
+      },
+      {
+        title: "RetroSki",
+        subtitle: "Carve fresh tracks with friends",
+        category: "Sports",
+        mark: "╱",
+        colors: "linear-gradient(145deg, #5d8aa4, #263944)",
+        ink: "#e0f6ff",
+        play: "https://retro-ski.ch",
+        repo: "https://github.com/mathieuher/RetroSki",
+        author: "mathieuher",
+        license: "GPL-3.0"
+      },
+      {
+        title: "Slopes",
+        subtitle: "A browser freeski game",
+        category: "Sports",
+        mark: "⌁",
+        colors: "linear-gradient(145deg, #719681, #2b4237)",
+        ink: "#e2f5dd",
+        play: "https://www.slopes-game.com",
+        repo: "https://github.com/codecaine-games/slopes",
+        author: "codecaine-games",
+        license: "MIT"
+      },
+      {
+        title: "GameHub",
+        subtitle: "A shelf of classic browser games",
+        category: "Collections",
+        mark: "✣",
+        colors: "linear-gradient(145deg, #8b6a8b, #3c303f)",
+        ink: "#f7e0f7",
+        play: "https://game-hub-jade-three.vercel.app/",
+        repo: "https://github.com/kaifansariw/GameHub",
+        author: "kaifansariw",
+        license: "MIT"
+      },
+      {
+        title: "WaitingGames",
+        subtitle: "A collection for little spare moments",
+        category: "Collections",
+        mark: "⋯",
+        colors: "linear-gradient(145deg, #8e7650, #433a2b)",
+        ink: "#f8edcb",
+        play: "https://kroxenstudios.github.io/WaitingGames",
+        repo: "https://github.com/KroxenStudios/WaitingGames",
+        author: "KroxenStudios",
+        license: "Apache-2.0"
+      }
+    ];
+
+    const categories = ["All", ...new Set(games.map((game) => game.category))];
+    const grid = document.getElementById("game-grid");
+    const filters = document.getElementById("filters");
+    const search = document.getElementById("game-search");
+    const resultsCount = document.getElementById("results-count");
+    const emptyState = document.getElementById("empty-state");
+    const creditsDialog = document.getElementById("credits-dialog");
+    let activeCategory = "All";
+
+    function safeUrl(url) {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "https:") throw new Error(`Expected an HTTPS URL: ${url}`);
+      return parsed.href;
+    }
+
+    function renderFilters() {
+      filters.innerHTML = categories.map((category) => `
+        <button class="filter-button" type="button" data-category="${category}" aria-pressed="${category === activeCategory}">
+          ${category}
+        </button>
+      `).join("");
+    }
+
+    function renderGames() {
+      const query = search.value.trim().toLowerCase();
+      const visibleGames = games.filter((game) => {
+        const matchesCategory = activeCategory === "All" || game.category === activeCategory;
+        const matchesQuery = `${game.title} ${game.subtitle} ${game.category} ${game.author}`.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      grid.innerHTML = visibleGames.map((game) => `
+        <article class="game-card">
+          <div class="game-art" style="--art-bg:${game.colors};--art-ink:${game.ink}" aria-hidden="true">
+            <span class="art-symbol">${game.mark}</span>
+          </div>
+          <div class="game-content">
+            <div class="game-meta">
+              <span class="game-category">${game.category}</span>
+              <span class="game-type">Browser game</span>
+            </div>
+            <h2 class="game-title">${game.title}</h2>
+            <p class="game-description">${game.subtitle}</p>
+            <div class="card-links">
+              <a class="play-link" href="${safeUrl(game.play)}" target="_blank" rel="noopener noreferrer">
+                Play <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11 5m0 0H5.5M11 5v5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </a>
+              <a class="source-link" href="${safeUrl(game.repo)}" target="_blank" rel="noopener noreferrer" aria-label="Source repository for ${game.title}">Source ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      resultsCount.textContent = `${visibleGames.length} ${visibleGames.length === 1 ? "game" : "games"}`;
+      emptyState.style.display = visibleGames.length ? "none" : "block";
+    }
+
+    function renderCredits() {
+      const uniqueSources = [...new Map(games.map((game) => [game.repo, game])).values()];
+      document.getElementById("credits-list").innerHTML = `
+        <p class="credits-note">Ludi is a directory, not a game bundle. No third-party game code or assets are copied into this site; each Play link opens the original publisher or project demo. Fan projects are unofficial and remain with their creators.</p>
+        ${uniqueSources.map((game) => `
+          <div class="credit-row">
+            <span class="credit-game">${game.title}</span>
+            <span class="credit-author"><a href="${safeUrl(game.repo)}" target="_blank" rel="noopener noreferrer">${game.author}</a> · ${game.license}</span>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderFilters();
+      renderGames();
+    });
+
+    search.addEventListener("input", renderGames);
+
+    document.getElementById("open-credits").addEventListener("click", () => creditsDialog.showModal());
+    document.getElementById("close-credits").addEventListener("click", () => creditsDialog.close());
+    creditsDialog.addEventListener("click", (event) => {
+      if (event.target === creditsDialog) creditsDialog.close();
+    });
+
+    renderFilters();
+    renderGames();
+    renderCredits();
+  </script>
+</body>
+</html>

@@ -492,6 +492,110 @@
   <script>
     const games = [
       {
+        title: "Candy Box",
+        subtitle: "An original candy-fueled adventure full of secrets",
+        category: "Adventure",
+        mark: "CB",
+        colors: "linear-gradient(145deg, #d99348, #56351f)",
+        ink: "#fff0d4",
+        page: "games/candy-box.html",
+        repo: "https://github.com/candybox2/candybox",
+        author: "aniwey",
+        license: "Not specified",
+        stars: 248
+      },
+      {
+        title: "Candy Box 2",
+        subtitle: "The official sequel, with quests, gear, and secrets",
+        category: "Adventure",
+        mark: "C2",
+        colors: "linear-gradient(145deg, #c85f55, #542a31)",
+        ink: "#ffe7d9",
+        page: "games/candy-box-2.html",
+        repo: "https://github.com/candybox2/candybox2.github.io",
+        author: "aniwey",
+        license: "GPL-3.0-or-later (code)",
+        stars: 619
+      },
+      {
+        title: "Hextris",
+        subtitle: "A fast-paced hexagonal puzzle from its original creators",
+        category: "Puzzle",
+        mark: "H",
+        colors: "linear-gradient(145deg, #46aaa1, #173b4b)",
+        ink: "#e0fff8",
+        page: "games/hextris.html",
+        repo: "https://github.com/Hextris/hextris",
+        author: "Hextris",
+        license: "GPL-3.0-or-later",
+        stars: 2458
+      },
+      {
+        title: "Bitburner",
+        subtitle: "Hack, script, and grow your influence in a cyberpunk world",
+        category: "Strategy",
+        mark: "BB",
+        colors: "linear-gradient(145deg, #3f9d79, #15352b)",
+        ink: "#dcffe9",
+        page: "games/bitburner.html",
+        repo: "https://github.com/bitburner-official/bitburner-src",
+        author: "Bitburner",
+        license: "See source repository",
+        stars: 1696
+      },
+      {
+        title: "Space Commit",
+        subtitle: "Turn real open-source contributions into a space adventure",
+        category: "Arcade",
+        mark: "SC",
+        colors: "linear-gradient(145deg, #6476c8, #29244f)",
+        ink: "#e6e8ff",
+        page: "games/space-commit.html",
+        repo: "https://github.com/pawap90/space-commit",
+        author: "pawap90",
+        license: "MIT",
+        stars: 37
+      },
+      {
+        title: "Idlepunk",
+        subtitle: "An original cyberpunk incremental game",
+        category: "Idle",
+        mark: "IP",
+        colors: "linear-gradient(145deg, #ba4c91, #49243f)",
+        ink: "#ffe2f6",
+        page: "games/idlepunk.html",
+        repo: "https://github.com/Idlepunk/Idlepunk.github.io",
+        author: "Asher",
+        license: "CC BY-NC-SA 4.0",
+        stars: 30
+      },
+      {
+        title: "Immortality Idle",
+        subtitle: "Build a cultivation legacy across many lifetimes",
+        category: "Idle",
+        mark: "II",
+        colors: "linear-gradient(145deg, #b49356, #443720)",
+        ink: "#fff2d3",
+        page: "games/immortality-idle.html",
+        repo: "https://github.com/immortalityidle/immortalityidle.github.io",
+        author: "immortalityidle",
+        license: "Not specified",
+        stars: 48
+      },
+      {
+        title: "FarmClicker",
+        subtitle: "Grow an original farm-themed incremental game",
+        category: "Idle",
+        mark: "FC",
+        colors: "linear-gradient(145deg, #84a957, #344a2d)",
+        ink: "#f1ffdf",
+        page: "games/farm-clicker.html",
+        repo: "https://github.com/FarmClicker/FarmClicker.github.io",
+        author: "FarmClicker",
+        license: "Not specified",
+        stars: 14
+      },
+      {
         title: "Geometry Dash",
         subtitle: "A fan-made rhythm platformer",
         category: "Arcade",
@@ -565,14 +669,14 @@
 
       grid.innerHTML = visibleGames.map((game) => `
         <article class="game-card">
-          <div class="game-art" style="--art-bg:${game.colors};--art-ink:${game.ink}" aria-hidden="true">
-            <img class="game-preview" src="${game.preview.startsWith("https:") ? safeUrl(game.preview) : game.preview}" alt="" loading="lazy" decoding="async">
+          <div class="game-art ${game.preview ? "" : "image-error"}" style="--art-bg:${game.colors};--art-ink:${game.ink}" aria-hidden="true">
+            ${game.preview ? `<img class="game-preview" src="${game.preview.startsWith("https:") ? safeUrl(game.preview) : game.preview}" alt="" loading="lazy" decoding="async">` : ""}
             <span class="art-symbol">${game.mark}</span>
           </div>
           <div class="game-content">
             <div class="game-meta">
               <span class="game-category">${game.category}</span>
-              <span class="game-type">Browser game</span>
+              <span class="game-type" ${game.stars ? `aria-label="${game.stars.toLocaleString()} GitHub stars" title="${game.stars.toLocaleString()} GitHub stars"` : ""}>${game.stars ? `★ ${game.stars.toLocaleString()}` : "Browser game"}</span>
             </div>
             <h2 class="game-title">${game.title}</h2>
             <p class="game-description">${game.subtitle}</p>

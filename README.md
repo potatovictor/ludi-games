@@ -12,6 +12,21 @@ Ludi lists games hosted on GitHub Pages and links to their source repositories. 
 | Escape Road community game | [aymaan2peak/escape-road-game](https://github.com/aymaan2peak/escape-road-game) | MIT |
 | WaitingGames | [KroxenStudios/WaitingGames](https://github.com/KroxenStudios/WaitingGames) | Apache-2.0 |
 
+### Official game recommendations
+
+These additions link to the creators' or official projects' own GitHub Pages sites and source repositories. They are original games or official sequels, not fan ports or copies of another game's title. GitHub star counts were checked on 2026-12-25; every listed source had more than 3 stars at that time.
+
+| Game | Official play page | Source repository | Stars | License |
+| --- | --- | --- | ---: | --- |
+| Candy Box | [Play](https://candybox2.github.io/candybox/) | [candybox2/candybox](https://github.com/candybox2/candybox) | 248 | Not specified |
+| Candy Box 2 | [Play](https://candybox2.github.io/) | [candybox2/candybox2.github.io](https://github.com/candybox2/candybox2.github.io) | 619 | GPL-3.0-or-later (code) |
+| Hextris | [Play](https://hextris.github.io/hextris/) | [Hextris/hextris](https://github.com/Hextris/hextris) | 2,458 | GPL-3.0-or-later |
+| Bitburner | [Play](https://bitburner-official.github.io/) | [bitburner-official/bitburner-src](https://github.com/bitburner-official/bitburner-src) | 1,696 | See source repository |
+| Space Commit | [Play](https://pawap90.github.io/space-commit/) | [pawap90/space-commit](https://github.com/pawap90/space-commit) | 37 | MIT |
+| Idlepunk | [Play](https://idlepunk.github.io/) | [Idlepunk/Idlepunk.github.io](https://github.com/Idlepunk/Idlepunk.github.io) | 30 | CC BY-NC-SA 4.0 |
+| Immortality Idle | [Play](https://immortalityidle.github.io/) | [immortalityidle/immortalityidle.github.io](https://github.com/immortalityidle/immortalityidle.github.io) | 48 | Not specified |
+| FarmClicker | [Play](https://farmclicker.github.io/) | [FarmClicker/FarmClicker.github.io](https://github.com/FarmClicker/FarmClicker.github.io) | 14 | Not specified |
+
 Game names and trademarks belong to their respective owners. Fan-made projects are unofficial. Ludi is not affiliated with the game creators or publishers. Links may be changed or removed if a publisher moves a game.
 
 ## Run locally

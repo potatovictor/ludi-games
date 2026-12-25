@@ -11,9 +11,6 @@ Ludi lists games hosted on GitHub Pages and links to their source repositories. 
 | Geometry Dash fan project | [ishaanSh06/PolyDash](https://github.com/ishaanSh06/PolyDash) | BSD-3-Clause |
 | Escape Road community game | [aymaan2peak/escape-road-game](https://github.com/aymaan2peak/escape-road-game) | MIT |
 | WaitingGames | [KroxenStudios/WaitingGames](https://github.com/KroxenStudios/WaitingGames) | Apache-2.0 |
-| 2048 | [gabrielecirulli/2048](https://github.com/gabrielecirulli/2048) | MIT |
-| Hextris | [Hextris/hextris](https://github.com/Hextris/hextris) | License not asserted |
-| JavaScript Tetris | [jakesgordon/javascript-tetris](https://github.com/jakesgordon/javascript-tetris) | MIT |
 | T-Rex Runner | [wayou/t-rex-runner](https://github.com/wayou/t-rex-runner) | BSD-3-Clause |
 | Floppy Bird | [nebez/floppybird](https://github.com/nebez/floppybird) | Apache-2.0 |
 

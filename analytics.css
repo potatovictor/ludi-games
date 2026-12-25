@@ -1,0 +1,82 @@
+.analytics-settings {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: .78rem;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.player-actions .analytics-settings {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #383a33;
+  border-radius: 999px;
+  background: #1b1c18;
+  font-size: .8rem;
+  text-decoration: none;
+}
+
+#ludi-analytics-dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 1.5rem;
+  border: 1px solid #383a33;
+  border-radius: 20px;
+  background: #171815;
+  color: #f1f0e8;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+}
+
+#ludi-analytics-dialog::backdrop { background: rgba(0, 0, 0, .68); }
+#ludi-analytics-dialog h2 { margin: 0 0 .6rem; font-size: 1.3rem; }
+#ludi-analytics-dialog p { margin: 0 0 1rem; color: #a6a79a; line-height: 1.55; }
+
+#ludi-analytics-dialog label {
+  display: grid;
+  gap: .45rem;
+  margin: 1.1rem 0 1.25rem;
+  font-size: .88rem;
+}
+
+#ludi-analytics-dialog input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .7rem .8rem;
+  border: 1px solid #383a33;
+  border-radius: 10px;
+  background: #111210;
+  color: #f1f0e8;
+}
+
+.analytics-actions { display: flex; justify-content: flex-end; gap: .6rem; }
+.analytics-actions button {
+  min-height: 40px;
+  padding: 0 .95rem;
+  border: 1px solid #383a33;
+  border-radius: 999px;
+  background: #1b1c18;
+  color: #f1f0e8;
+  cursor: pointer;
+  font: inherit;
+}
+
+.analytics-actions [data-consent="accept"] {
+  border-color: #c9ef74;
+  background: #c9ef74;
+  color: #17190f;
+  font-weight: 700;
+}
+
+.analytics-settings:focus-visible,
+.analytics-actions button:focus-visible,
+#ludi-analytics-dialog input:focus-visible {
+  outline: 2px solid #c9ef74;
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .player-actions .analytics-settings { min-height: 36px; padding: 0 9px; font-size: .75rem; }
+}

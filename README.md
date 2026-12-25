@@ -4,7 +4,7 @@ A minimal, searchable directory of browser games and game collections from creat
 
 ## Credits
 
-Ludi links to third-party game pages and source repositories; it does not bundle game code or assets. Each creator keeps their work and license. These are the GitHub projects cataloged in the site:
+Ludi links to third-party game pages and source repositories; it does not bundle game code or assets. Each game's Play button opens a dedicated page with the original game embedded when its publisher allows it, plus a direct-open fallback and fullscreen and exit controls. Each creator keeps their work and license. These are the GitHub projects cataloged in the site:
 
 | Game | Creator / project | License noted by GitHub |
 | --- | --- | --- |

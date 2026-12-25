@@ -1,0 +1,125 @@
+* { box-sizing: border-box; }
+
+html, body { width: 100%; height: 100%; margin: 0; }
+
+body {
+  background: #111210;
+  color: #f1f0e9;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.player-shell {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  flex-direction: column;
+  background: #111210;
+}
+
+.player-toolbar {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #30312b;
+}
+
+.player-title {
+  overflow: hidden;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-actions a,
+.player-actions button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 13px;
+  border: 1px solid #41423b;
+  border-radius: 8px;
+  background: #1b1c18;
+  color: #f1f0e9;
+  font: inherit;
+  font-size: .82rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.player-actions a:hover,
+.player-actions button:hover { background: #292a24; }
+
+.player-actions .player-exit {
+  border-color: #c9ef74;
+  background: #c9ef74;
+  color: #17190f;
+  font-weight: 700;
+}
+
+.player-stage {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  background: #090a08;
+}
+
+.game-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #090a08;
+}
+
+.player-status {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 7px;
+  background: rgba(17,18,16,.88);
+  color: #d3d3c9;
+  font-size: .75rem;
+  pointer-events: none;
+}
+
+.player-shell:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+
+.player-shell:fullscreen .player-toolbar {
+  min-height: 58px;
+}
+
+.player-actions a:focus-visible,
+.player-actions button:focus-visible {
+  outline: 2px solid #c9ef74;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .player-toolbar { min-height: 56px; gap: 8px; padding: 8px 10px; }
+  .player-title { font-size: .9rem; }
+  .player-actions { gap: 5px; }
+  .player-actions a, .player-actions button { min-height: 36px; padding: 0 9px; font-size: .75rem; }
+}

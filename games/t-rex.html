@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body data-game-title="T-Rex Runner" data-game-url="https://wayou.github.io/t-rex-runner/">
+  <div class="player-shell" id="player-shell">
+    <header class="player-toolbar">
+      <h1 class="player-title" id="game-title"></h1>
+      <nav class="player-actions" aria-label="Game controls">
+        <a class="player-exit" href="../index.html">Exit game</a>
+        <a id="direct-link" href="#" target="_blank" rel="noopener noreferrer">Open directly</a>
+        <button id="fullscreen-button" type="button" aria-label="Enter fullscreen">Fullscreen</button>
+      </nav>
+    </header>
+    <main class="player-stage">
+      <iframe class="game-frame" id="game-frame" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+      <p class="player-status" id="player-status">If the game does not load here, open it directly.</p>
+    </main>
+  </div>
+  <script src="player.js" defer></script>
+</body>
+</html>

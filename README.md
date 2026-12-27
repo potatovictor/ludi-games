@@ -26,6 +26,10 @@ python3 -m http.server 8080
 
 Then visit `http://localhost:8080`.
 
+## Download source from GitHub Actions
+
+The **Download source code** workflow runs when changes are pushed to `main`. To create a ZIP manually, open **Actions**, select **Download source code**, choose **Run workflow**, and download the `ludi-games-source` artifact from the completed run. Artifacts are available for 30 days.
+
 ## Analytics
 
 Ludi uses PostHog for page visits, visit duration, and game-page opens. Analytics starts only after a visitor accepts; visitors can decline or change their choice using **Analytics settings**. PostHog assigns a random persistent ID to each browser; it is not a verified real-world identity and can change when browser storage is cleared. Providing a name is optional; if provided, it is sent to the PostHog project and shown in its dashboard. IP collection, click autocapture, and session recording are disabled.
